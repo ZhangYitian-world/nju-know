@@ -2,7 +2,7 @@ import type { Category, Kind } from "./classify";
 
 export type Channel = "官网" | "公众号";
 export type Origin = { title: string; organizer: string; channel: Channel; url: string; date: string };
-export type Schedule = Partial<Record<"date" | "start" | "campus" | "signup_deadline", { value: string; quote: string }>>;
+export type Schedule = Partial<Record<"date" | "start" | "campus" | "venue" | "signup_deadline", { value: string; quote: string; source?: string }>>;
 export type Item = {
   schedule?: Schedule;
   id: string; title: string; organizer: string; channel: Channel;

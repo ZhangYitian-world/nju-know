@@ -119,7 +119,7 @@ export function inspectActivity(item: Item, criteria: RequestCriteria): { confir
       key === "date" ? field.value >= wanted && field.value <= (criteria.dateEnd || wanted)
         : key === "start" ? field.value >= wanted : field.value === wanted
     ) {
-      facts.push({ label: `${label} ${field.value}（原文：${field.quote}）`, state: "yes" });
+      facts.push({ label: `${label} ${field.value}（${field.source ?? "原文"}：${field.quote}）`, state: "yes" });
     } else {
       conflicts.push(key);
     }

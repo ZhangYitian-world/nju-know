@@ -122,6 +122,13 @@ jobs:
       - name: 抓取官网通知
         if: inputs.review_id == ''
         run: python scraper.py
+      - name: 提取官网讲座正文和海报中的举办信息
+        if: inputs.review_id == ''
+        run: |
+          if ! sudo apt-get install -y --no-install-recommends tesseract-ocr tesseract-ocr-chi-sim; then
+            sudo apt-get update && sudo apt-get install -y --no-install-recommends tesseract-ocr tesseract-ocr-chi-sim +              || echo "::warning::海报 OCR 依赖暂不可用，本轮继续提取官网正文。"
+          fi
+          python official_event_enrich.py
       - name: 恢复分类结果缓存
         uses: actions/cache@v4
         with:

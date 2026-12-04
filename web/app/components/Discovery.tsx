@@ -131,6 +131,7 @@ export default function Discovery({ items }: { items: Item[] }) {
                 <h3>{item.title}</h3>
                 <p className="candidate-summary">{item.summary || "打开原文查看活动安排和参与方式。"}</p>
                 <div className="candidate-meta"><span>{item.organizer}</span><span>信息发布于 {item.date}</span></div>
+                {item.schedule?.venue && <p className="candidate-meta">举办地点：{item.schedule.venue.value}</p>}
                 <ul className="match-facts">
                   {fit.facts.map((fact) => <li className={fact.state} key={fact.label}>{fact.state === "yes" ? <Check /> : fact.state === "no" ? <MapPin /> : <Clock3 />}{fact.label}</li>)}
                 </ul>

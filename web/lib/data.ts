@@ -24,6 +24,7 @@ type RawNotice = {
   deadline: string;
   url: string;
   summary?: string;
+  event_schedule?: Item["schedule"];
 };
 
 type LlmResult = {
@@ -110,7 +111,10 @@ export function loadItems(): Item[] {
       const channel = r.source === "公众号" ? "公众号" : "官网";
       const organizer = r.organizer || r.source;
       const classification = useAi ? { kind: ai.kind, category: ai.category } : classify(r.title, organizer, r.type, r.summary);
-      const schedule = useAi && ai.kind === "活动" ? ai.schedule : undefined;
+      const aiSchedule = useAi && ai.kind === "活动" ? ai.schedule : undefined;
+      const schedule = classification.kind === "活动" && r.event_schedule
+        ? { ...aiSchedule, ...r.event_schedule }
+        : aiSchedule;
       const announcementDate = classification.kind === "活动" && !schedule?.date
         ? dateFromAnnouncement(r.title, r.summary || "", r.date)
         : undefined;

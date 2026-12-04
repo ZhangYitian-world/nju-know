@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowUp, ArrowUpRight, CalendarDays, Check, Clock3, MapPin, Search, Sparkles } from "lucide-react";
 import type { Item } from "@/lib/data";
-import { inspectActivity, parseRequest } from "@/lib/query";
+import { inspectActivity, mergeAiCriteria, parseRequest } from "@/lib/query";
 import type { RequestCriteria } from "@/lib/query";
 
 const PARSE_API = "https://nju-know-search.zhangyitian-garden.workers.dev/parse";
@@ -19,50 +19,49 @@ export default function Discovery({ items }: { items: Item[] }) {
   useEffect(() => {
     if (!query.trim()) return;
     const id = ++requestId.current;
+    const controller = new AbortController();
+    let timeout: ReturnType<typeof setTimeout> | undefined;
     const timer = setTimeout(() => {
-      const controller = new AbortController();
-      const slow = setTimeout(() => controller.abort(), 8000);
+      timeout = setTimeout(() => controller.abort(), 8000);
       fetch(PARSE_API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ query }), signal: controller.signal })
         .then((response) => (response.ok ? response.json() : null))
         .then((ai) => {
-          clearTimeout(slow);
-          if (!ai || id !== requestId.current) return;
-          const base = parseRequest(query);
-          const date = typeof ai.date === "string" ? ai.date : base.date;
-          const keywords = Array.isArray(ai.keywords) && ai.keywords.length ? ai.keywords.slice(0, 5) : base.keywords;
-          const next: RequestCriteria = {
-            date,
-            weekday: date ? new Date(`${date}T00:00:00`).getDay() : base.weekday,
-            afterTime: typeof ai.afterTime === "string" && ai.afterTime ? ai.afterTime : base.afterTime,
-            campus: typeof ai.campus === "string" && ai.campus ? ai.campus : base.campus,
-            category: typeof ai.category === "string" && ai.category ? ai.category : base.category,
-            keywords,
-            count: 0,
-          };
-          next.count = Number(Boolean(next.weekday !== null)) + Number(Boolean(next.afterTime)) + Number(Boolean(next.campus)) + Number(Boolean(next.category));
-          setAiCriteria(next);
+          if (!ai || typeof ai !== "object" || controller.signal.aborted || id !== requestId.current) return;
+          setAiCriteria(mergeAiCriteria(parseRequest(query), ai));
         })
-        .catch(() => clearTimeout(slow));
+        .catch(() => { /* The local criteria already drive the search. */ })
+        .finally(() => clearTimeout(timeout));
     }, 150);
-    return () => clearTimeout(timer);
+    return () => {
+      clearTimeout(timer);
+      clearTimeout(timeout);
+      controller.abort();
+    };
   }, [query]);
   const candidates = useMemo(() => {
     if (!query.trim()) return [];
-    return items
+    const ranked = items
       .filter((item) => item.kind === "活动")
       .map((item) => ({ item, fit: inspectActivity(item, criteria) }))
       .filter(({ fit }) => !fit.conflicts.length)
       .filter(({ item }) => !/回顾|总结|圆满举办|顺利举办|成功举办|圆满落幕|取消通知/.test(`${item.title} ${item.summary}`))
       .sort((a, b) => Number(b.fit.confirmed) - Number(a.fit.confirmed)
         || Number(b.item.needsSignup) - Number(a.item.needsSignup)
-        || b.item.date.localeCompare(a.item.date))
-      .slice(0, 8);
+        || (criteria.date ? (a.item.schedule?.date?.value || "9999").localeCompare(b.item.schedule?.date?.value || "9999") : 0)
+        || b.item.date.localeCompare(a.item.date));
+    if (!criteria.date) return ranked.slice(0, 8);
+    const dated = ranked.filter(({ item }) => item.schedule?.date);
+    const undated = ranked.filter(({ item }) => !item.schedule?.date);
+    return [...dated, ...undated.slice(0, 8)];
   }, [items, query, criteria]);
 
   function search(value = draft) {
     const clean = value.trim();
     if (!clean) return;
-    setAiCriteria(null);
+    if (clean !== query) {
+      requestId.current++;
+      setAiCriteria(null);
+    }
     setDraft(clean);
     setQuery(clean);
     setTimeout(() => {
@@ -110,7 +109,7 @@ export default function Discovery({ items }: { items: Item[] }) {
             <button className="edit-query" onClick={() => { setDraft(query); document.getElementById("activity-query")?.focus(); }}>修改条件</button>
           </div>
           <div className="criteria-row">
-            {criteria.weekday !== null && <span><CalendarDays />{criteria.date} · 星期{["日", "一", "二", "三", "四", "五", "六"][criteria.weekday]}</span>}
+            {criteria.date && <span><CalendarDays />{criteria.date}{criteria.dateEnd ? ` 至 ${criteria.dateEnd}` : criteria.weekday !== null && ` · 星期${["日", "一", "二", "三", "四", "五", "六"][criteria.weekday]}`}</span>}
             {criteria.afterTime && <span><Clock3 />{criteria.afterTime} 之后</span>}
             {criteria.campus && <span><MapPin />{criteria.campus}校区</span>}
             {criteria.category && <span><Search />{criteria.category}</span>}
@@ -120,7 +119,9 @@ export default function Discovery({ items }: { items: Item[] }) {
           </div>
 
           <div className="data-note"><Sparkles className="h-4 w-4 shrink-0" />
-            时间和校区按收录的活动安排核对。标有“待核对”的候选，请打开原文确认。
+            {criteria.date && !candidates.some(({ item }) => item.schedule?.date)
+              ? "收录的信息里暂时找不到能确认符合日期条件的活动。下方如有待核对的候选，可以打开原文查看举办时间。"
+              : "时间和校区按收录的活动安排核对。标有“待核对”的候选，请打开原文确认。"}
           </div>
 
           {candidates.length ? <div className="candidate-list">

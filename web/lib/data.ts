@@ -3,6 +3,7 @@ import path from "node:path";
 import { createHash } from "node:crypto";
 import { ACTIVITY_CATEGORIES, NOTICE_CATEGORIES, classify, requiresNotice, type Category, type Kind } from "./classify";
 import { cleanSummary, mergeStories, type Item } from "./dedupe";
+import { dateFromAnnouncement } from "./event-dates";
 import type { WechatHealth } from "./wechat-health";
 export type { Item } from "./dedupe";
 
@@ -108,6 +109,11 @@ export function loadItems(): Item[] {
       const useAi = validLlm(ai, r) && !(ai.kind === "活动" && requiresNotice(r.title, r.summary));
       const channel = r.source === "公众号" ? "公众号" : "官网";
       const organizer = r.organizer || r.source;
+      const classification = useAi ? { kind: ai.kind, category: ai.category } : classify(r.title, organizer, r.type, r.summary);
+      const schedule = useAi && ai.kind === "活动" ? ai.schedule : undefined;
+      const announcementDate = classification.kind === "活动" && !schedule?.date
+        ? dateFromAnnouncement(r.title, r.summary || "", r.date)
+        : undefined;
       items.push({
         id: `${file}-${items.length}`,
         title: r.title.trim(),
@@ -115,8 +121,8 @@ export function loadItems(): Item[] {
         channel,
         channels: [channel],
         origins: [{ title: r.title.trim(), organizer, channel, url: r.url, date: r.date }],
-        ...(useAi ? { kind: ai.kind, category: ai.category } : classify(r.title, organizer, r.type, r.summary)),
-        schedule: useAi && ai.kind === "活动" ? ai.schedule : undefined,
+        ...classification,
+        schedule: announcementDate ? { ...schedule, date: announcementDate } : schedule,
         date: r.date,
         time: r.time ?? "",
         cover: r.cover ?? "",

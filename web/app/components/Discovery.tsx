@@ -5,6 +5,7 @@ import { ArrowUp, ArrowUpRight, CalendarDays, Check, Clock3, MapPin, Search, Spa
 import type { Item } from "@/lib/data";
 import { inspectActivity, mergeAiCriteria, parseRequest } from "@/lib/query";
 import type { RequestCriteria } from "@/lib/query";
+import { isActivityCandidate, semanticSupplement, type Candidate } from "@/lib/semantic-candidates";
 
 const PARSE_API = "https://nju-know-search.zhangyitian-garden.workers.dev/parse";
 
@@ -15,6 +16,9 @@ export default function Discovery({ items }: { items: Item[] }) {
   const [query, setQuery] = useState("");
   const [aiCriteria, setAiCriteria] = useState<RequestCriteria | null>(null);
   const requestId = useRef(0);
+  const [parsedQuery, setParsedQuery] = useState("");
+  const [semantic, setSemantic] = useState<{ key: string; matches: Candidate[]; status: "loading" | "done" | "unavailable" } | null>(null);
+  const [manualSemantic, setManualSemantic] = useState("");
   const criteria = useMemo(() => aiCriteria ?? parseRequest(query), [query, aiCriteria]);
   useEffect(() => {
     if (!query.trim()) return;
@@ -30,7 +34,10 @@ export default function Discovery({ items }: { items: Item[] }) {
           setAiCriteria(mergeAiCriteria(parseRequest(query), ai));
         })
         .catch(() => { /* The local criteria already drive the search. */ })
-        .finally(() => clearTimeout(timeout));
+        .finally(() => {
+          clearTimeout(timeout);
+          if (id === requestId.current) setParsedQuery(query);
+        });
     }, 150);
     return () => {
       clearTimeout(timer);
@@ -38,13 +45,12 @@ export default function Discovery({ items }: { items: Item[] }) {
       controller.abort();
     };
   }, [query]);
-  const candidates = useMemo(() => {
+  const exactCandidates: Candidate[] = useMemo(() => {
     if (!query.trim()) return [];
     const ranked = items
-      .filter((item) => item.kind === "活动")
+      .filter(isActivityCandidate)
       .map((item) => ({ item, fit: inspectActivity(item, criteria) }))
       .filter(({ fit }) => !fit.conflicts.length)
-      .filter(({ item }) => !/回顾|总结|圆满举办|顺利举办|成功举办|圆满落幕|取消通知/.test(`${item.title} ${item.summary}`))
       .sort((a, b) => Number(b.fit.confirmed) - Number(a.fit.confirmed)
         || Number(b.item.needsSignup) - Number(a.item.needsSignup)
         || (criteria.date ? (a.item.schedule?.date?.value || "9999").localeCompare(b.item.schedule?.date?.value || "9999") : 0)
@@ -55,12 +61,35 @@ export default function Discovery({ items }: { items: Item[] }) {
     return [...dated, ...undated.slice(0, 8)];
   }, [items, query, criteria]);
 
+  const semanticKey = JSON.stringify([query, criteria]);
+  const canSupplement = query.trim() && parsedQuery === query && criteria.keywords.length > 0 && exactCandidates.length < 8;
+  // A first lookup may download a model. Automatically try when exact search has no results;
+  // if useful exact matches exist, allow the reader to request semantic expansion without delay.
+  const shouldSupplement = canSupplement && (exactCandidates.length === 0 || manualSemantic === semanticKey);
+  useEffect(() => {
+    if (!shouldSupplement) return;
+    let active = true;
+    setSemantic({ key: semanticKey, matches: [], status: "loading" });
+    import("@/lib/semantic-embedding")
+      .then(({ embedSearchKeywords }) => embedSearchKeywords(criteria.keywords))
+      .then(({ rows, vector }) => {
+        if (active) setSemantic({ key: semanticKey, matches: semanticSupplement(items, criteria, exactCandidates, rows, vector), status: "done" });
+      })
+      .catch(() => { if (active) setSemantic({ key: semanticKey, matches: [], status: "unavailable" }); });
+    return () => { active = false; };
+  }, [shouldSupplement, semanticKey, criteria, exactCandidates, items]);
+  const currentSemantic = semantic?.key === semanticKey ? semantic : null;
+  const candidates = [...exactCandidates, ...(currentSemantic?.matches ?? [])];
+
   function search(value = draft) {
     const clean = value.trim();
     if (!clean) return;
     if (clean !== query) {
       requestId.current++;
       setAiCriteria(null);
+      setParsedQuery("");
+      setManualSemantic("");
+      setSemantic(null);
     }
     setDraft(clean);
     setQuery(clean);
@@ -124,10 +153,13 @@ export default function Discovery({ items }: { items: Item[] }) {
               : "时间和校区按收录的活动安排核对。标有“待核对”的候选，请打开原文确认。"}
           </div>
 
+          {canSupplement && !shouldSupplement && <button className="edit-query" onClick={() => setManualSemantic(semanticKey)}>补充语义相关活动</button>}
+          {currentSemantic?.status === "loading" && <p className="data-note">正在补查语义相关活动（首次加载可能较慢），原检索结果仍可使用。</p>}
+          {currentSemantic?.status === "unavailable" && <p className="data-note">语义补查暂不可用，仍可使用原来的检索。</p>}
           {candidates.length ? <div className="candidate-list">
-            {candidates.map(({ item, fit }) => <article className="candidate" key={item.id}>
+            {candidates.map(({ item, fit, semantic }) => <article className="candidate" key={item.id}>
               <div className="candidate-main">
-                <div className="candidate-tags"><span className="activity-tag">{item.category}</span>{item.needsSignup && <span className="signup-tag">报名相关</span>}</div>
+                <div className="candidate-tags"><span className="activity-tag">{item.category}</span>{item.needsSignup && <span className="signup-tag">报名相关</span>}{semantic && <span className="activity-tag">语义相关</span>}</div>
                 <h3>{item.title}</h3>
                 <p className="candidate-summary">{item.summary || "打开原文查看活动安排和参与方式。"}</p>
                 <div className="candidate-meta"><span>{item.organizer}</span><span>信息发布于 {item.date}</span></div>

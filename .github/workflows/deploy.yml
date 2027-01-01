@@ -167,8 +167,6 @@ jobs:
           cache-dependency-path: web/package-lock.json
       - name: 安装前端依赖
         working-directory: web
-        env:
-          ONNXRUNTIME_NODE_INSTALL: skip
         run: npm ci
       - name: 验证分类与重复合并
         run: node --experimental-strip-types --test tests/*.test.mjs

@@ -5,7 +5,7 @@ import { ArrowUp, ArrowUpRight, CalendarDays, Check, Clock3, MapPin, Search, Spa
 import type { Item } from "@/lib/data";
 import { inspectActivity, mergeAiCriteria, parseRequest } from "@/lib/query";
 import type { RequestCriteria } from "@/lib/query";
-import { isActivityCandidate, semanticSupplement, type Candidate } from "@/lib/semantic-candidates";
+import { isActivityCandidate, eligibleSemanticIds, semanticSupplement, type Candidate } from "@/lib/semantic-candidates";
 
 const PARSE_API = "https://nju-know-search.zhangyitian-garden.workers.dev/parse";
 
@@ -18,7 +18,6 @@ export default function Discovery({ items }: { items: Item[] }) {
   const requestId = useRef(0);
   const [parsedQuery, setParsedQuery] = useState("");
   const [semantic, setSemantic] = useState<{ key: string; matches: Candidate[]; status: "loading" | "done" | "unavailable" } | null>(null);
-  const [manualSemantic, setManualSemantic] = useState("");
   const criteria = useMemo(() => aiCriteria ?? parseRequest(query), [query, aiCriteria]);
   useEffect(() => {
     if (!query.trim()) return;
@@ -62,22 +61,24 @@ export default function Discovery({ items }: { items: Item[] }) {
   }, [items, query, criteria]);
 
   const semanticKey = JSON.stringify([query, criteria]);
-  const canSupplement = query.trim() && parsedQuery === query && criteria.keywords.length > 0 && exactCandidates.length < 8;
-  // A first lookup may download a model. Automatically try when exact search has no results;
-  // if useful exact matches exist, allow the reader to request semantic expansion without delay.
-  const shouldSupplement = canSupplement && (exactCandidates.length === 0 || manualSemantic === semanticKey);
+  const canSupplement = Boolean(query.trim() && parsedQuery === query && criteria.keywords.length > 0 && exactCandidates.length < 8);
   useEffect(() => {
-    if (!shouldSupplement) return;
+    if (!canSupplement) return;
+    const ids = eligibleSemanticIds(items, criteria, exactCandidates);
+    if (!ids.length) return;
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 12000);
     let active = true;
     setSemantic({ key: semanticKey, matches: [], status: "loading" });
-    import("@/lib/semantic-embedding")
-      .then(({ embedSearchKeywords }) => embedSearchKeywords(criteria.keywords))
-      .then(({ rows, vector }) => {
-        if (active) setSemantic({ key: semanticKey, matches: semanticSupplement(items, criteria, exactCandidates, rows, vector), status: "done" });
+    import("@/lib/semantic-request")
+      .then(({ fetchSemanticHits }) => fetchSemanticHits(criteria.keywords, ids, controller.signal))
+      .then(hits => {
+        if (active) setSemantic({ key: semanticKey, matches: semanticSupplement(items, criteria, exactCandidates, hits), status: "done" });
       })
-      .catch((error) => { console.warn("Semantic supplement unavailable:", error); if (active) setSemantic({ key: semanticKey, matches: [], status: "unavailable" }); });
-    return () => { active = false; };
-  }, [shouldSupplement, semanticKey, criteria, exactCandidates, items]);
+      .catch(() => { if (active) setSemantic({ key: semanticKey, matches: [], status: "unavailable" }); })
+      .finally(() => clearTimeout(timeout));
+    return () => { active = false; clearTimeout(timeout); controller.abort(); };
+  }, [canSupplement, semanticKey, criteria, exactCandidates, items]);
   const currentSemantic = semantic?.key === semanticKey ? semantic : null;
   const candidates = [...exactCandidates, ...(currentSemantic?.matches ?? [])];
 
@@ -88,7 +89,6 @@ export default function Discovery({ items }: { items: Item[] }) {
       requestId.current++;
       setAiCriteria(null);
       setParsedQuery("");
-      setManualSemantic("");
       setSemantic(null);
     }
     setDraft(clean);
@@ -153,8 +153,7 @@ export default function Discovery({ items }: { items: Item[] }) {
               : "时间和校区按收录的活动安排核对。标有“待核对”的候选，请打开原文确认。"}
           </div>
 
-          {canSupplement && !shouldSupplement && <button className="edit-query" onClick={() => setManualSemantic(semanticKey)}>补充语义相关活动</button>}
-          {currentSemantic?.status === "loading" && <p className="data-note">正在补查语义相关活动（首次加载可能较慢），原检索结果仍可使用。</p>}
+          {currentSemantic?.status === "loading" && <p className="data-note">正在补查语义相关活动，原检索结果仍可使用。</p>}
           {currentSemantic?.status === "unavailable" && <p className="data-note">语义补查暂不可用，仍可使用原来的检索。</p>}
           {candidates.length ? <div className="candidate-list">
             {candidates.map(({ item, fit, semantic }) => <article className="candidate" key={item.id}>

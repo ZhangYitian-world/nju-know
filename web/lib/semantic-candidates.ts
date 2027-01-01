@@ -2,12 +2,8 @@ import type { Item } from "./dedupe";
 import type { RequestCriteria } from "./query";
 import { inspectActivity } from "./query";
 
-export const SEMANTIC_MODEL = "Xenova/bge-small-zh-v1.5";
-export const SEMANTIC_REVISION = "75c43b069aac4d136ba6bc1122f995fedcfd2781";
-export const SEMANTIC_DIMENSIONS = 512;
-export const SEMANTIC_THRESHOLD = 0.55;
-export const SEMANTIC_PREFIX = "为这个句子生成表示以用于检索相关文章：";
-export type SemanticRow = { id: string; text: string; vector: number[] };
+export const SEMANTIC_MODEL = "@cf/baai/bge-m3";
+export type SemanticHit = { id: string; text: string; score: number };
 export type Candidate = { item: Item; fit: ReturnType<typeof inspectActivity>; semantic?: boolean };
 
 export function isActivityCandidate(item: Item) {
@@ -15,25 +11,33 @@ export function isActivityCandidate(item: Item) {
 }
 
 export function semanticText(item: Item) {
-  return `${item.title} ${item.summary} ${item.organizer}`;
+  return `${item.title} ${item.summary} ${item.organizer}`.slice(0, 1600);
 }
 
-export function semanticSupplement(items: Item[], criteria: RequestCriteria, original: Candidate[], rows: SemanticRow[], query: number[]): Candidate[] {
-  if (!criteria.keywords.length || original.length >= 8 || query.length !== SEMANTIC_DIMENSIONS || !query.every(Number.isFinite)) return [];
+export function eligibleSemanticIds(items: Item[], criteria: RequestCriteria, original: Candidate[]) {
+  if (!criteria.keywords.length || original.length >= 8) return [];
   const existing = new Set(original.map(({ item }) => item.id));
-  const byId = new Map(rows.map(row => [row.id, row]));
   const hard = { ...criteria, keywords: [] };
-  const result = items.filter(isActivityCandidate).flatMap(item => {
-    if (existing.has(item.id)) return [];
+  return items.filter(isActivityCandidate).filter(item => {
+    if (existing.has(item.id)) return false;
     const fit = inspectActivity(item, hard);
-    // Unknown hard constraints are not eligible for semantic expansion.
-    if (fit.conflicts.length || fit.facts.some(fact => fact.state === "unknown")) return [];
-    const row = byId.get(item.id);
-    if (!row || row.text !== semanticText(item) || row.vector.length !== query.length || !row.vector.every(Number.isFinite)) return [];
-    const score = row.vector.reduce((sum, value, i) => sum + value * query[i], 0);
-    return score >= SEMANTIC_THRESHOLD ? [{ item, fit, score }] : [];
-  });
-  return result.sort((a,b) => b.score - a.score || a.item.id.localeCompare(b.item.id))
-    .slice(0, Math.min(3, 8 - original.length))
-    .map(({ item, fit }) => ({ item, fit, semantic: true }));
+    return !fit.conflicts.length && !fit.facts.some(fact => fact.state === "unknown");
+  }).map(item => item.id);
+}
+
+export function semanticSupplement(items: Item[], criteria: RequestCriteria, original: Candidate[], hits: SemanticHit[]): Candidate[] {
+  const eligible = new Set(eligibleSemanticIds(items, criteria, original));
+  const byId = new Map(items.map(item => [item.id, item]));
+  const seen = new Set<string>();
+  const result: Candidate[] = [];
+  for (const hit of hits) {
+    if (!hit || !eligible.has(hit.id) || seen.has(hit.id) || !Number.isFinite(hit.score)) continue;
+    const item = byId.get(hit.id);
+    // Reject stale data or a response that does not refer to this page's own record.
+    if (!item || hit.text !== semanticText(item)) continue;
+    seen.add(hit.id);
+    result.push({ item, fit: inspectActivity(item, { ...criteria, keywords: [] }), semantic: true });
+    if (result.length >= Math.min(3, 8 - original.length)) break;
+  }
+  return result;
 }

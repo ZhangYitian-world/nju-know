@@ -75,7 +75,7 @@ export default function Discovery({ items }: { items: Item[] }) {
       .then(({ rows, vector }) => {
         if (active) setSemantic({ key: semanticKey, matches: semanticSupplement(items, criteria, exactCandidates, rows, vector), status: "done" });
       })
-      .catch(() => { if (active) setSemantic({ key: semanticKey, matches: [], status: "unavailable" }); });
+      .catch((error) => { console.warn("Semantic supplement unavailable:", error); if (active) setSemantic({ key: semanticKey, matches: [], status: "unavailable" }); });
     return () => { active = false; };
   }, [shouldSupplement, semanticKey, criteria, exactCandidates, items]);
   const currentSemantic = semantic?.key === semanticKey ? semantic : null;

@@ -17,6 +17,7 @@ async function getIndex() {
 async function getModel() {
   if (!modelPromise) modelPromise = import("@huggingface/transformers").then(async ({ env, pipeline }) => {
     env.allowRemoteModels = false;
+    env.allowLocalModels = true;
     env.localModelPath = "/semantic/models/";
     if (env.backends.onnx.wasm) {
       env.backends.onnx.wasm.wasmPaths = "/semantic/wasm/";

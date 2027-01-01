@@ -10,17 +10,27 @@ function validDate(value) {
   return Number.isFinite(timestamp) && new Date(timestamp).toISOString().startsWith(value) ? value : '';
 }
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const origin = request.headers.get('Origin');
-    if (!origins.has(origin) || new URL(request.url).pathname !== '/parse') return new Response(null, { status: 403 });
+    const pathname = new URL(request.url).pathname;
+    if (!origins.has(origin) || !['/parse', '/semantic'].includes(pathname)) return new Response(null, { status: 403 });
     const headers = { 'Access-Control-Allow-Origin': origin, 'Access-Control-Allow-Methods': 'POST, OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type', 'Vary': 'Origin', 'Cache-Control': 'no-store' };
     const respond = (value, status = 200) => Response.json(value, { status, headers });
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers });
     if (request.method !== 'POST') return respond({}, 405);
     if (!request.headers.get('Content-Type')?.startsWith('application/json')) return respond({}, 415);
-    const body = await request.json().catch(() => null);
+    const body = await readBoundedJson(request, 200_000).catch(() => null);
     if (typeof body?.query !== 'string' || !body.query.trim() || body.query.length > 300) return respond({}, 400);
     if (!(await env.LIMIT.limit({ key: request.headers.get('CF-Connecting-IP') || 'unknown' })).success) return respond({}, 429);
+    if (pathname === '/semantic') {
+      if (!Array.isArray(body.ids) || body.ids.length > 650 || !body.ids.every(id => typeof id === 'string' && id.length <= 600)) return respond({}, 400);
+      try {
+        return respond(await semanticSearch(body.query.trim(), body.ids, env, ctx, new URL(request.url).origin));
+      } catch (error) {
+        console.warn('Semantic search unavailable:', String(error.message).slice(0, 120));
+        return respond({}, 503);
+      }
+    }
     const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Shanghai', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
     try {
       const result = await fetch('https://api.deepseek.com/chat/completions', {
@@ -46,3 +56,102 @@ export default {
     } catch (error) { console.warn(String(error.message).slice(0, 180)); return respond({}, 503); }
   }
 };
+
+export const EMBEDDING_MODEL = '@cf/baai/bge-m3';
+// Candidate threshold is version/model dependent; establish on independent validation before release.
+const MODEL_DIMENSIONS = 1024;
+const CORPUS_URL = 'https://njuknow.zhangyitian.com/semantic-corpus.json';
+const MAX_ROWS = 650;
+
+async function readBoundedJson(input, maxBytes) {
+  if (Number(input.headers.get('Content-Length') || 0) > maxBytes || !input.body) throw new Error('Invalid body');
+  const reader = input.body.getReader();
+  const decoder = new TextDecoder();
+  let size = 0;
+  let text = '';
+  try {
+    while (true) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      size += value.byteLength;
+      if (size > maxBytes) throw new Error('Body too large');
+      text += decoder.decode(value, { stream: true });
+    }
+    return JSON.parse(text + decoder.decode());
+  } finally { await reader.cancel().catch(() => {}); }
+}
+
+function normalized(values) {
+  if (!Array.isArray(values) || values.length !== MODEL_DIMENSIONS || !values.every(Number.isFinite)) throw new Error('Invalid embedding');
+  const norm = Math.hypot(...values);
+  if (!norm || !Number.isFinite(norm)) throw new Error('Invalid vector norm');
+  return Float32Array.from(values, value => value / norm);
+}
+
+async function embed(env, texts) {
+  const out = await env.AI.run(EMBEDDING_MODEL, { text: texts });
+  if (!Array.isArray(out?.data) || out.data.length !== texts.length) throw new Error('Invalid embedding count');
+  return out.data.map(normalized);
+}
+
+async function digest(text) {
+  const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+  return Array.from(new Uint8Array(bytes), x => x.toString(16).padStart(2,'0')).join('');
+}
+
+async function corpusIndex(env, ctx, origin, fetcher = fetch, cache = globalThis.caches?.default) {
+  // Never accept a caller-provided URL or caller-provided documents.
+  const response = await fetcher(CORPUS_URL, { cf: { cacheEverything: true, cacheTtl: 60 } });
+  if (!response.ok) throw new Error('Missing published corpus');
+  const corpus = await readBoundedJson(response, 2_500_000);
+  if (!Array.isArray(corpus.rows) || corpus.rows.length > MAX_ROWS ||
+      !corpus.rows.every(row => row && typeof row.id === 'string' && row.id.length <= 600 && typeof row.text === 'string' && row.text.length <= 1600)) throw new Error('Invalid corpus');
+  const rows = corpus.rows;
+  const hash = await digest(JSON.stringify(rows));
+  const key = new Request(origin + '/__semantic-cache/bge-m3-f32-v1/' + hash);
+  let vectors;
+  if (cache) {
+    try {
+      const stored = await cache.match(key);
+      if (stored) {
+        const data = await stored.arrayBuffer();
+        if (data.byteLength === rows.length * MODEL_DIMENSIONS * 4) {
+          const flat = new Float32Array(data);
+          vectors = rows.map((_, i) => flat.subarray(i * MODEL_DIMENSIONS, (i + 1) * MODEL_DIMENSIONS));
+        }
+      }
+    } catch { /* Cache miss or invalid cache simply rebuilds. */ }
+  }
+  if (!vectors) {
+    const batches = [];
+    for (let i = 0; i < rows.length; i += 32) batches.push(rows.slice(i,i+32).map(row => row.text));
+    vectors = [];
+    for (let i = 0; i < batches.length; i += 3) {
+      const result = await Promise.all(batches.slice(i,i+3).map(batch => embed(env,batch)));
+      vectors.push(...result.flat());
+    }
+    if (cache) {
+      const flat = new Float32Array(rows.length * MODEL_DIMENSIONS);
+      vectors.forEach((vector, i) => flat.set(vector, i * MODEL_DIMENSIONS));
+      const put = cache.put(key, new Response(flat.buffer, { headers: { 'Content-Type': 'application/octet-stream', 'Cache-Control': 'public, max-age=86400' } })).catch(() => {});
+      if (ctx?.waitUntil) ctx.waitUntil(put); else await put;
+    }
+  }
+  return { rows, vectors };
+}
+
+export async function semanticSearch(query, ids, env, ctx, origin, fetcher = fetch, cache = globalThis.caches?.default) {
+  if (!ids.length) return { model: EMBEDDING_MODEL, hits: [] };
+  const allowed = new Set(ids);
+  const [{ rows, vectors }, [vector]] = await Promise.all([
+    corpusIndex(env, ctx, origin, fetcher, cache), embed(env, [query]),
+  ]);
+  const threshold = Number(env.SEMANTIC_THRESHOLD ?? '0.60');
+  if (!Number.isFinite(threshold) || threshold < 0 || threshold > 1) throw new Error('Invalid threshold');
+  const hits = rows.flatMap((row, i) => {
+    if (!allowed.has(row.id)) return [];
+    const score = vectors[i].reduce((sum, x, j) => sum + x * vector[j], 0);
+    return score >= threshold ? [{ ...row, score }] : [];
+  }).sort((a,b) => b.score - a.score || a.id.localeCompare(b.id)).slice(0, 3);
+  return { model: EMBEDDING_MODEL, hits };
+}

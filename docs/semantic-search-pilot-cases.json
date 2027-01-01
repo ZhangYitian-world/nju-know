@@ -1,0 +1,997 @@
+[
+  {
+    "group": 0,
+    "split": "dev",
+    "kind": "literal",
+    "query": "考古研究 讲座",
+    "keywords": [
+      "考古研究"
+    ],
+    "category": "讲座",
+    "gold": [
+      {
+        "title": "直播预告丨“诚计划”第233期：水涛教授主讲“文明互鉴——近年来南京大学的外国考古实践 ”",
+        "url": "https://mp.weixin.qq.com/s/PXNMTMcp1mtKiTvgegFIYA"
+      }
+    ],
+    "baseline": [],
+    "added": []
+  },
+  {
+    "group": 0,
+    "split": "dev",
+    "kind": "paraphrase",
+    "query": "境外遗址的发掘研究 讲座",
+    "keywords": [
+      "境外遗址",
+      "发掘研究"
+    ],
+    "category": "讲座",
+    "gold": [
+      {
+        "title": "直播预告丨“诚计划”第233期：水涛教授主讲“文明互鉴——近年来南京大学的外国考古实践 ”",
+        "url": "https://mp.weixin.qq.com/s/PXNMTMcp1mtKiTvgegFIYA"
+      }
+    ],
+    "baseline": [],
+    "added": []
+  },
+  {
+    "group": 1,
+    "split": "dev",
+    "kind": "literal",
+    "query": "古旧地图 讲座",
+    "keywords": [
+      "古旧地图"
+    ],
+    "category": "讲座",
+    "gold": [
+      {
+        "title": "讲座预告 l 古旧地图数字化与草原丝绸之路贸易网络的构建——《西北队商路要图》解译",
+        "url": "https://history.nju.edu.cn/04/a0/c28501a853152/page.htm"
+      }
+    ],
+    "baseline": [
+      {
+        "title": "讲座预告 l 古旧地图数字化与草原丝绸之路贸易网络的构建——《西北队商路要图》解译",
+        "url": "https://history.nju.edu.cn/04/a0/c28501a853152/page.htm"
+      }
+    ],
+    "added": []
+  },
+  {
+    "group": 1,
+    "split": "dev",
+    "kind": "paraphrase",
+    "query": "用数字技术读古代地图和商路 讲座",
+    "keywords": [
+      "用数字技术读古代地图和商路"
+    ],
+    "category": "讲座",
+    "gold": [
+      {
+        "title": "讲座预告 l 古旧地图数字化与草原丝绸之路贸易网络的构建——《西北队商路要图》解译",
+        "url": "https://history.nju.edu.cn/04/a0/c28501a853152/page.htm"
+      }
+    ],
+    "baseline": [],
+    "added": [
+      {
+        "title": "讲座预告 l 古旧地图数字化与草原丝绸之路贸易网络的构建——《西北队商路要图》解译",
+        "url": "https://history.nju.edu.cn/04/a0/c28501a853152/page.htm",
+        "score": 0.58864
+      }
+    ]
+  },
+  {
+    "group": 2,
+    "split": "dev",
+    "kind": "literal",
+    "query": "智能驾控 就业",
+    "keywords": [
+      "智能驾控"
+    ],
+    "category": "就业",
+    "gold": [
+      {
+        "title": "【汽车】2027博世智能驾控长期战略实习生开始招募",
+        "url": "https://mp.weixin.qq.com/s/90inzQPuGJevNkr5DFAWwg"
+      }
+    ],
+    "baseline": [
+      {
+        "title": "【汽车】2027博世智能驾控长期战略实习生开始招募",
+        "url": "https://mp.weixin.qq.com/s/90inzQPuGJevNkr5DFAWwg"
+      }
+    ],
+    "added": []
+  },
+  {
+    "group": 2,
+    "split": "dev",
+    "kind": "paraphrase",
+    "query": "自动驾驶方向的实习 就业",
+    "keywords": [
+      "自动驾驶方向",
+      "实习"
+    ],
+    "category": "就业",
+    "gold": [
+      {
+        "title": "【汽车】2027博世智能驾控长期战略实习生开始招募",
+        "url": "https://mp.weixin.qq.com/s/90inzQPuGJevNkr5DFAWwg"
+      }
+    ],
+    "baseline": [],
+    "added": [
+      {
+        "title": "【汽车】2027博世智能驾控长期战略实习生开始招募",
+        "url": "https://mp.weixin.qq.com/s/90inzQPuGJevNkr5DFAWwg",
+        "score": 0.5972
+      }
+    ]
+  },
+  {
+    "group": 3,
+    "split": "dev",
+    "kind": "literal",
+    "query": "软材料 讲座",
+    "keywords": [
+      "软材料"
+    ],
+    "category": "讲座",
+    "gold": [
+      {
+        "title": "小南帮推丨直播预告：“诚计划”第232期：​曹毅教授主讲《软材料的大力量——从力学设计到生命修复》",
+        "url": "https://mp.weixin.qq.com/s/TtXMNxy8D_3q6wmuV2u8DA"
+      },
+      {
+        "title": "直播预告丨“诚计划”第232期：​曹毅教授主讲《软材料的大力量——从力学设计到生命修复》",
+        "url": "https://mp.weixin.qq.com/s/GcX0nxRU0fNE1bOYYK97Ww"
+      }
+    ],
+    "baseline": [
+      {
+        "title": "小南帮推丨直播预告：“诚计划”第232期：​曹毅教授主讲《软材料的大力量——从力学设计到生命修复》",
+        "url": "https://mp.weixin.qq.com/s/TtXMNxy8D_3q6wmuV2u8DA"
+      },
+      {
+        "title": "直播预告丨“诚计划”第232期：​曹毅教授主讲《软材料的大力量——从力学设计到生命修复》",
+        "url": "https://mp.weixin.qq.com/s/GcX0nxRU0fNE1bOYYK97Ww"
+      }
+    ],
+    "added": []
+  },
+  {
+    "group": 3,
+    "split": "dev",
+    "kind": "paraphrase",
+    "query": "柔性材料如何帮助生物组织修复 讲座",
+    "keywords": [
+      "柔性材料如何帮助生物组织修复"
+    ],
+    "category": "讲座",
+    "gold": [
+      {
+        "title": "小南帮推丨直播预告：“诚计划”第232期：​曹毅教授主讲《软材料的大力量——从力学设计到生命修复》",
+        "url": "https://mp.weixin.qq.com/s/TtXMNxy8D_3q6wmuV2u8DA"
+      },
+      {
+        "title": "直播预告丨“诚计划”第232期：​曹毅教授主讲《软材料的大力量——从力学设计到生命修复》",
+        "url": "https://mp.weixin.qq.com/s/GcX0nxRU0fNE1bOYYK97Ww"
+      }
+    ],
+    "baseline": [],
+    "added": []
+  },
+  {
+    "group": 4,
+    "split": "dev",
+    "kind": "literal",
+    "query": "无人机 讲座",
+    "keywords": [
+      "无人机"
+    ],
+    "category": "讲座",
+    "gold": [
+      {
+        "title": "讲座预告|推动无人机超越飞行：从主动感知到空中操作",
+        "url": "https://mp.weixin.qq.com/s/kGceoCR3NvSaC5jTPEFBkQ"
+      }
+    ],
+    "baseline": [
+      {
+        "title": "讲座预告|推动无人机超越飞行：从主动感知到空中操作",
+        "url": "https://mp.weixin.qq.com/s/kGceoCR3NvSaC5jTPEFBkQ"
+      }
+    ],
+    "added": []
+  },
+  {
+    "group": 4,
+    "split": "dev",
+    "kind": "paraphrase",
+    "query": "空中机器人自主感知和操作 讲座",
+    "keywords": [
+      "空中机器人自主感知和操作"
+    ],
+    "category": "讲座",
+    "gold": [
+      {
+        "title": "讲座预告|推动无人机超越飞行：从主动感知到空中操作",
+        "url": "https://mp.weixin.qq.com/s/kGceoCR3NvSaC5jTPEFBkQ"
+      }
+    ],
+    "baseline": [],
+    "added": [
+      {
+        "title": "讲座预告|推动无人机超越飞行：从主动感知到空中操作",
+        "url": "https://mp.weixin.qq.com/s/kGceoCR3NvSaC5jTPEFBkQ",
+        "score": 0.60036
+      }
+    ]
+  },
+  {
+    "group": 5,
+    "split": "test",
+    "kind": "literal",
+    "query": "具身智能",
+    "keywords": [
+      "具身智能"
+    ],
+    "category": "",
+    "gold": [
+      {
+        "title": "讲座预告|世界模型与具身智能前沿学术报告",
+        "url": "https://mp.weixin.qq.com/s/x0YZSr25qHI0wtMtrfuGmw"
+      },
+      {
+        "title": "前沿深探·生涯致远 | 加速落地的具身智能：从研发实战聊到职业成长活动预告",
+        "url": "https://mp.weixin.qq.com/s/hekYrsONDS9lEdzSRCdd6Q"
+      }
+    ],
+    "baseline": [
+      {
+        "title": "讲座预告|世界模型与具身智能前沿学术报告",
+        "url": "https://mp.weixin.qq.com/s/x0YZSr25qHI0wtMtrfuGmw"
+      },
+      {
+        "title": "前沿深探·生涯致远 | 加速落地的具身智能：从研发实战聊到职业成长活动预告",
+        "url": "https://mp.weixin.qq.com/s/hekYrsONDS9lEdzSRCdd6Q"
+      }
+    ],
+    "added": []
+  },
+  {
+    "group": 5,
+    "split": "test",
+    "kind": "paraphrase",
+    "query": "拥有身体并能与真实世界互动的人工智能",
+    "keywords": [
+      "拥有身体并能与真实世界互动",
+      "人工智能"
+    ],
+    "category": "",
+    "gold": [
+      {
+        "title": "讲座预告|世界模型与具身智能前沿学术报告",
+        "url": "https://mp.weixin.qq.com/s/x0YZSr25qHI0wtMtrfuGmw"
+      },
+      {
+        "title": "前沿深探·生涯致远 | 加速落地的具身智能：从研发实战聊到职业成长活动预告",
+        "url": "https://mp.weixin.qq.com/s/hekYrsONDS9lEdzSRCdd6Q"
+      }
+    ],
+    "baseline": [],
+    "added": []
+  },
+  {
+    "group": 6,
+    "split": "test",
+    "kind": "literal",
+    "query": "包饺子 文体",
+    "keywords": [
+      "包饺子"
+    ],
+    "category": "文体",
+    "gold": [
+      {
+        "title": "饺香暖冬至，携手迎新年 | 现代工程与应用科学学院迎新年包饺子活动",
+        "url": "https://mp.weixin.qq.com/s/_4Ve0yW8pH6_0fP5OWub0w"
+      },
+      {
+        "title": "雪落金陵夜，师生暖意长：这个冬天，在开甲包一场团圆！",
+        "url": "https://mp.weixin.qq.com/s/Ad3FzKzWikahyPVPaWjsCA"
+      },
+      {
+        "title": "尚园有味｜冬至包饺子活动，邀你共赴暖冬之约",
+        "url": "https://mp.weixin.qq.com/s/t6BsUSNNTdjuf1_tWJMCAg"
+      }
+    ],
+    "baseline": [
+      {
+        "title": "饺香暖冬至，携手迎新年 | 现代工程与应用科学学院迎新年包饺子活动",
+        "url": "https://mp.weixin.qq.com/s/_4Ve0yW8pH6_0fP5OWub0w"
+      },
+      {
+        "title": "尚园有味｜冬至包饺子活动，邀你共赴暖冬之约",
+        "url": "https://mp.weixin.qq.com/s/t6BsUSNNTdjuf1_tWJMCAg"
+      },
+      {
+        "title": "雪落金陵夜，师生暖意长：这个冬天，在开甲包一场团圆！",
+        "url": "https://mp.weixin.qq.com/s/Ad3FzKzWikahyPVPaWjsCA"
+      }
+    ],
+    "added": []
+  },
+  {
+    "group": 6,
+    "split": "test",
+    "kind": "paraphrase",
+    "query": "冬至一起做面食过节 文体",
+    "keywords": [
+      "冬至一起做面食过节"
+    ],
+    "category": "文体",
+    "gold": [
+      {
+        "title": "饺香暖冬至，携手迎新年 | 现代工程与应用科学学院迎新年包饺子活动",
+        "url": "https://mp.weixin.qq.com/s/_4Ve0yW8pH6_0fP5OWub0w"
+      },
+      {
+        "title": "雪落金陵夜，师生暖意长：这个冬天，在开甲包一场团圆！",
+        "url": "https://mp.weixin.qq.com/s/Ad3FzKzWikahyPVPaWjsCA"
+      },
+      {
+        "title": "尚园有味｜冬至包饺子活动，邀你共赴暖冬之约",
+        "url": "https://mp.weixin.qq.com/s/t6BsUSNNTdjuf1_tWJMCAg"
+      }
+    ],
+    "baseline": [],
+    "added": [
+      {
+        "title": "尚园有味｜冬至包饺子活动，邀你共赴暖冬之约",
+        "url": "https://mp.weixin.qq.com/s/t6BsUSNNTdjuf1_tWJMCAg",
+        "score": 0.65737
+      },
+      {
+        "title": "饺香暖冬至，携手迎新年 | 现代工程与应用科学学院迎新年包饺子活动",
+        "url": "https://mp.weixin.qq.com/s/_4Ve0yW8pH6_0fP5OWub0w",
+        "score": 0.5712
+      }
+    ]
+  },
+  {
+    "group": 7,
+    "split": "test",
+    "kind": "literal",
+    "query": "乒乓球 文体",
+    "keywords": [
+      "乒乓球"
+    ],
+    "category": "文体",
+    "gold": [
+      {
+        "title": "倒计时1天！南京大学第五届“新新节”师生乒乓球赛参赛队伍阵容速览！",
+        "url": "https://mp.weixin.qq.com/s/ZWauvZvbpVJLoIrybQaH2g"
+      },
+      {
+        "title": "倒计时三天！南京大学第五届“新新节”师生乒乓球赛邀你共赴冬日之约！",
+        "url": "https://mp.weixin.qq.com/s/yIkYgmLFnY1mRWliahlPRQ"
+      }
+    ],
+    "baseline": [
+      {
+        "title": "倒计时三天！南京大学第五届“新新节”师生乒乓球赛邀你共赴冬日之约！",
+        "url": "https://mp.weixin.qq.com/s/yIkYgmLFnY1mRWliahlPRQ"
+      },
+      {
+        "title": "倒计时1天！南京大学第五届“新新节”师生乒乓球赛参赛队伍阵容速览！",
+        "url": "https://mp.weixin.qq.com/s/ZWauvZvbpVJLoIrybQaH2g"
+      }
+    ],
+    "added": []
+  },
+  {
+    "group": 7,
+    "split": "test",
+    "kind": "paraphrase",
+    "query": "打桌球的小球比赛 文体",
+    "keywords": [
+      "打桌球",
+      "小球比赛"
+    ],
+    "category": "文体",
+    "gold": [
+      {
+        "title": "倒计时1天！南京大学第五届“新新节”师生乒乓球赛参赛队伍阵容速览！",
+        "url": "https://mp.weixin.qq.com/s/ZWauvZvbpVJLoIrybQaH2g"
+      },
+      {
+        "title": "倒计时三天！南京大学第五届“新新节”师生乒乓球赛邀你共赴冬日之约！",
+        "url": "https://mp.weixin.qq.com/s/yIkYgmLFnY1mRWliahlPRQ"
+      }
+    ],
+    "baseline": [],
+    "added": []
+  },
+  {
+    "group": 8,
+    "split": "test",
+    "kind": "literal",
+    "query": "支教 社团",
+    "keywords": [
+      "支教"
+    ],
+    "category": "社团",
+    "gold": [
+      {
+        "title": "用一束微光，照亮一个远方 | 2027“鲸彩乐学”寒假线上支教志愿者招募",
+        "url": "https://mp.weixin.qq.com/s/FoSQhqMvPN7PPYbAO2RkAw"
+      }
+    ],
+    "baseline": [
+      {
+        "title": "用一束微光，照亮一个远方 | 2027“鲸彩乐学”寒假线上支教志愿者招募",
+        "url": "https://mp.weixin.qq.com/s/FoSQhqMvPN7PPYbAO2RkAw"
+      }
+    ],
+    "added": []
+  },
+  {
+    "group": 8,
+    "split": "test",
+    "kind": "paraphrase",
+    "query": "寒假在线教孩子们学习的志愿工作 社团",
+    "keywords": [
+      "寒假",
+      "线教孩子们学习",
+      "志愿工作"
+    ],
+    "category": "社团",
+    "gold": [
+      {
+        "title": "用一束微光，照亮一个远方 | 2027“鲸彩乐学”寒假线上支教志愿者招募",
+        "url": "https://mp.weixin.qq.com/s/FoSQhqMvPN7PPYbAO2RkAw"
+      }
+    ],
+    "baseline": [],
+    "added": [
+      {
+        "title": "用一束微光，照亮一个远方 | 2027“鲸彩乐学”寒假线上支教志愿者招募",
+        "url": "https://mp.weixin.qq.com/s/FoSQhqMvPN7PPYbAO2RkAw",
+        "score": 0.60316
+      }
+    ]
+  },
+  {
+    "group": 9,
+    "split": "test",
+    "kind": "literal",
+    "query": "脑机接口 讲座",
+    "keywords": [
+      "脑机接口"
+    ],
+    "category": "讲座",
+    "gold": [
+      {
+        "title": "【微电子与光电子前沿讲座】预告——低功耗高性能脑机接口芯片设计",
+        "url": "https://mp.weixin.qq.com/s/xhar5Uq2hbt6tyzSNAJ1uw"
+      }
+    ],
+    "baseline": [
+      {
+        "title": "【微电子与光电子前沿讲座】预告——低功耗高性能脑机接口芯片设计",
+        "url": "https://mp.weixin.qq.com/s/xhar5Uq2hbt6tyzSNAJ1uw"
+      }
+    ],
+    "added": []
+  },
+  {
+    "group": 9,
+    "split": "test",
+    "kind": "paraphrase",
+    "query": "大脑与芯片连接的技术 讲座",
+    "keywords": [
+      "大脑与芯片连接",
+      "技术"
+    ],
+    "category": "讲座",
+    "gold": [
+      {
+        "title": "【微电子与光电子前沿讲座】预告——低功耗高性能脑机接口芯片设计",
+        "url": "https://mp.weixin.qq.com/s/xhar5Uq2hbt6tyzSNAJ1uw"
+      }
+    ],
+    "baseline": [],
+    "added": [
+      {
+        "title": "【微电子与光电子前沿讲座】预告——低功耗高性能脑机接口芯片设计",
+        "url": "https://mp.weixin.qq.com/s/xhar5Uq2hbt6tyzSNAJ1uw",
+        "score": 0.58154
+      }
+    ]
+  },
+  {
+    "group": 10,
+    "split": "test",
+    "kind": "literal",
+    "query": "昆曲 讲座",
+    "keywords": [
+      "昆曲"
+    ],
+    "category": "讲座",
+    "gold": [
+      {
+        "title": "直播预告丨“诚计划” 第231期： 许莉莉教授主讲“南京大学百年昆曲教育的故事”",
+        "url": "https://mp.weixin.qq.com/s/wCAfeqGkGvX0TaSWabVIeg"
+      }
+    ],
+    "baseline": [
+      {
+        "title": "直播预告丨“诚计划” 第231期： 许莉莉教授主讲“南京大学百年昆曲教育的故事”",
+        "url": "https://mp.weixin.qq.com/s/wCAfeqGkGvX0TaSWabVIeg"
+      }
+    ],
+    "added": []
+  },
+  {
+    "group": 10,
+    "split": "test",
+    "kind": "paraphrase",
+    "query": "传统戏曲教育的历史 讲座",
+    "keywords": [
+      "传统戏曲教育",
+      "历史"
+    ],
+    "category": "讲座",
+    "gold": [
+      {
+        "title": "直播预告丨“诚计划” 第231期： 许莉莉教授主讲“南京大学百年昆曲教育的故事”",
+        "url": "https://mp.weixin.qq.com/s/wCAfeqGkGvX0TaSWabVIeg"
+      }
+    ],
+    "baseline": [],
+    "added": []
+  },
+  {
+    "group": 11,
+    "split": "test",
+    "kind": "literal",
+    "query": "科学基金 讲座",
+    "keywords": [
+      "科学基金"
+    ],
+    "category": "讲座",
+    "gold": [
+      {
+        "title": "线上讲座｜科学基金申请经验与体会",
+        "url": "https://mp.weixin.qq.com/s/tOd4EsFqI_kp9_M-tWP3jg"
+      }
+    ],
+    "baseline": [
+      {
+        "title": "线上讲座｜科学基金申请经验与体会",
+        "url": "https://mp.weixin.qq.com/s/tOd4EsFqI_kp9_M-tWP3jg"
+      }
+    ],
+    "added": []
+  },
+  {
+    "group": 11,
+    "split": "test",
+    "kind": "paraphrase",
+    "query": "如何申请科研经费资助 讲座",
+    "keywords": [
+      "如何申请科研经费资助"
+    ],
+    "category": "讲座",
+    "gold": [
+      {
+        "title": "线上讲座｜科学基金申请经验与体会",
+        "url": "https://mp.weixin.qq.com/s/tOd4EsFqI_kp9_M-tWP3jg"
+      }
+    ],
+    "baseline": [],
+    "added": [
+      {
+        "title": "线上讲座｜科学基金申请经验与体会",
+        "url": "https://mp.weixin.qq.com/s/tOd4EsFqI_kp9_M-tWP3jg",
+        "score": 0.57987
+      }
+    ]
+  },
+  {
+    "group": 12,
+    "split": "test",
+    "kind": "literal",
+    "query": "挑战杯",
+    "keywords": [
+      "挑战杯"
+    ],
+    "category": "",
+    "gold": [
+      {
+        "title": "行路引航｜行知书院与开甲书院联合开展“挑战杯”赛事经验分享会",
+        "url": "https://mp.weixin.qq.com/s/8LEAi0BUgPxRkHYjkZwRqQ"
+      },
+      {
+        "title": "活动预告 | “科创耀南雍 政思启新程” 科研提升辅导会“挑战杯”专场",
+        "url": "https://mp.weixin.qq.com/s/ZRvN0UpG_QXAbh0lIDzHlA"
+      }
+    ],
+    "baseline": [
+      {
+        "title": "行路引航｜行知书院与开甲书院联合开展“挑战杯”赛事经验分享会",
+        "url": "https://mp.weixin.qq.com/s/8LEAi0BUgPxRkHYjkZwRqQ"
+      },
+      {
+        "title": "活动预告 | “科创耀南雍 政思启新程” 科研提升辅导会“挑战杯”专场",
+        "url": "https://mp.weixin.qq.com/s/ZRvN0UpG_QXAbh0lIDzHlA"
+      }
+    ],
+    "added": []
+  },
+  {
+    "group": 12,
+    "split": "test",
+    "kind": "paraphrase",
+    "query": "大学生课外学术科技竞赛的经验和备赛指导",
+    "keywords": [
+      "大学生课外学术科技竞赛",
+      "经验和备赛指导"
+    ],
+    "category": "",
+    "gold": [
+      {
+        "title": "行路引航｜行知书院与开甲书院联合开展“挑战杯”赛事经验分享会",
+        "url": "https://mp.weixin.qq.com/s/8LEAi0BUgPxRkHYjkZwRqQ"
+      },
+      {
+        "title": "活动预告 | “科创耀南雍 政思启新程” 科研提升辅导会“挑战杯”专场",
+        "url": "https://mp.weixin.qq.com/s/ZRvN0UpG_QXAbh0lIDzHlA"
+      }
+    ],
+    "baseline": [],
+    "added": []
+  },
+  {
+    "group": 13,
+    "split": "test",
+    "kind": "literal",
+    "query": "新年音乐会 文体",
+    "keywords": [
+      "新年音乐会"
+    ],
+    "category": "文体",
+    "gold": [
+      {
+        "title": "领票开启｜2027 南京大学新年音乐会携礼相会，惊喜抽奖上线！",
+        "url": "https://mp.weixin.qq.com/s/Rplpm-syKG4EwIX_G9wiXw"
+      }
+    ],
+    "baseline": [
+      {
+        "title": "领票开启｜2027 南京大学新年音乐会携礼相会，惊喜抽奖上线！",
+        "url": "https://mp.weixin.qq.com/s/Rplpm-syKG4EwIX_G9wiXw"
+      }
+    ],
+    "added": []
+  },
+  {
+    "group": 13,
+    "split": "test",
+    "kind": "paraphrase",
+    "query": "跨年听现场乐团演出 文体",
+    "keywords": [
+      "跨年听现场乐团演出"
+    ],
+    "category": "文体",
+    "gold": [
+      {
+        "title": "领票开启｜2027 南京大学新年音乐会携礼相会，惊喜抽奖上线！",
+        "url": "https://mp.weixin.qq.com/s/Rplpm-syKG4EwIX_G9wiXw"
+      }
+    ],
+    "baseline": [],
+    "added": []
+  },
+  {
+    "group": 14,
+    "split": "test",
+    "kind": "literal",
+    "query": "摄影 文体",
+    "keywords": [
+      "摄影"
+    ],
+    "category": "文体",
+    "gold": [
+      {
+        "title": "【活动报名】“悟理境界，医路光景” 联合摄影征集活动",
+        "url": "https://mp.weixin.qq.com/s/KRQYNoeh-8Jo_o4-r6ArXw"
+      }
+    ],
+    "baseline": [
+      {
+        "title": "【活动报名】“悟理境界，医路光景” 联合摄影征集活动",
+        "url": "https://mp.weixin.qq.com/s/KRQYNoeh-8Jo_o4-r6ArXw"
+      }
+    ],
+    "added": []
+  },
+  {
+    "group": 14,
+    "split": "test",
+    "kind": "paraphrase",
+    "query": "用镜头拍照的作品征集 文体",
+    "keywords": [
+      "用镜头拍照",
+      "作品征集"
+    ],
+    "category": "文体",
+    "gold": [
+      {
+        "title": "【活动报名】“悟理境界，医路光景” 联合摄影征集活动",
+        "url": "https://mp.weixin.qq.com/s/KRQYNoeh-8Jo_o4-r6ArXw"
+      }
+    ],
+    "baseline": [],
+    "added": []
+  },
+  {
+    "group": 20,
+    "split": "test",
+    "kind": "control",
+    "query": "2026-12-24 讲座",
+    "keywords": [],
+    "category": "讲座",
+    "gold": [
+      {
+        "title": "2026年12月24日“软件新技术讲坛”学术报告 - Prof. Jixin Ma",
+        "url": "https://cs.nju.edu.cn/02/1a/c1706a852506/page.htm"
+      },
+      {
+        "title": "2026年12月24日学术报告 - 金鑫 助理教授",
+        "url": "https://cs.nju.edu.cn/02/d3/c1706a852691/page.htm"
+      },
+      {
+        "title": "2026年12月24日学术报告 - 张瑞茂 副教授",
+        "url": "https://cs.nju.edu.cn/02/d2/c1706a852690/page.htm"
+      },
+      {
+        "title": "2026年12月24日学术报告 - 张智恒 助理教授",
+        "url": "https://cs.nju.edu.cn/02/19/c1706a852505/page.htm"
+      },
+      {
+        "title": "2026年12月24日“软件新技术讲坛”学术报告 - 陈东尧 助理教授",
+        "url": "https://cs.nju.edu.cn/02/18/c1706a852504/page.htm"
+      }
+    ],
+    "baseline": [
+      {
+        "title": "2026年12月24日“软件新技术讲坛”学术报告 - Prof. Jixin Ma",
+        "url": "https://cs.nju.edu.cn/02/1a/c1706a852506/page.htm"
+      },
+      {
+        "title": "2026年12月24日学术报告 - 金鑫 助理教授",
+        "url": "https://cs.nju.edu.cn/02/d3/c1706a852691/page.htm"
+      },
+      {
+        "title": "2026年12月24日学术报告 - 张瑞茂 副教授",
+        "url": "https://cs.nju.edu.cn/02/d2/c1706a852690/page.htm"
+      },
+      {
+        "title": "2026年12月24日学术报告 - 张智恒 助理教授",
+        "url": "https://cs.nju.edu.cn/02/19/c1706a852505/page.htm"
+      },
+      {
+        "title": "2026年12月24日“软件新技术讲坛”学术报告 - 陈东尧 助理教授",
+        "url": "https://cs.nju.edu.cn/02/18/c1706a852504/page.htm"
+      },
+      {
+        "title": "活动预告 | 第14届南京大学诚耀青年学者论坛人工智能学院分论坛",
+        "url": "https://mp.weixin.qq.com/s/tw5kWisGXA4C9yYjjb10VA"
+      },
+      {
+        "title": "直播预告丨“诚计划”第233期：水涛教授主讲“文明互鉴——近年来南京大学的外国考古实践 ”",
+        "url": "https://mp.weixin.qq.com/s/PXNMTMcp1mtKiTvgegFIYA"
+      },
+      {
+        "title": "南雍汇智 元启新程 丨南京大学EMBA2027苏州新年论坛温暖举行",
+        "url": "https://mp.weixin.qq.com/s/Z7vfXiTpRitZkGo6r54BKA"
+      }
+    ],
+    "added": []
+  },
+  {
+    "group": 21,
+    "split": "test",
+    "kind": "control",
+    "query": "2026-12-26 仙林 14:00 讲座",
+    "keywords": [],
+    "category": "讲座",
+    "gold": [
+      {
+        "title": "2026南京大学青年学者论坛-电子学院分论坛",
+        "url": "https://ese.nju.edu.cn/02/5e/c59278a852574/page.htm"
+      }
+    ],
+    "baseline": [
+      {
+        "title": "2026南京大学青年学者论坛-电子学院分论坛",
+        "url": "https://ese.nju.edu.cn/02/5e/c59278a852574/page.htm"
+      },
+      {
+        "title": "活动预告 | 第14届南京大学诚耀青年学者论坛人工智能学院分论坛",
+        "url": "https://mp.weixin.qq.com/s/tw5kWisGXA4C9yYjjb10VA"
+      },
+      {
+        "title": "法学院学术系列讲座之二百六十三期海报",
+        "url": "https://law.nju.edu.cn/info/1088/29011.htm"
+      },
+      {
+        "title": "直播预告丨“诚计划”第233期：水涛教授主讲“文明互鉴——近年来南京大学的外国考古实践 ”",
+        "url": "https://mp.weixin.qq.com/s/PXNMTMcp1mtKiTvgegFIYA"
+      },
+      {
+        "title": "南雍汇智 元启新程 丨南京大学EMBA2027苏州新年论坛温暖举行",
+        "url": "https://mp.weixin.qq.com/s/Z7vfXiTpRitZkGo6r54BKA"
+      },
+      {
+        "title": "物化学科组织2026年度南京大学物理化学优秀研究生论坛暨“奋进行动”物化学科师生党支部联合主题活动",
+        "url": "https://mp.weixin.qq.com/s/mxdrN7EVzIcLSb_Gaoaqsw"
+      },
+      {
+        "title": "讲座预告 l 古旧地图数字化与草原丝绸之路贸易网络的构建——《西北队商路要图》解译",
+        "url": "https://history.nju.edu.cn/04/a0/c28501a853152/page.htm"
+      },
+      {
+        "title": "中共中央统战部召开党外人士形势和政策报告会",
+        "url": "https://mp.weixin.qq.com/s/2nwOB472UruV3jcYWCQZlw"
+      }
+    ],
+    "added": []
+  },
+  {
+    "group": 22,
+    "split": "test",
+    "kind": "control",
+    "query": "2026-12-26 鼓楼 15:00 讲座",
+    "keywords": [],
+    "category": "讲座",
+    "gold": [
+      {
+        "title": "法学院学术系列讲座之二百六十四期海报",
+        "url": "https://law.nju.edu.cn/info/1088/29031.htm"
+      }
+    ],
+    "baseline": [
+      {
+        "title": "法学院学术系列讲座之二百六十四期海报",
+        "url": "https://law.nju.edu.cn/info/1088/29031.htm"
+      },
+      {
+        "title": "活动预告 | 第14届南京大学诚耀青年学者论坛人工智能学院分论坛",
+        "url": "https://mp.weixin.qq.com/s/tw5kWisGXA4C9yYjjb10VA"
+      },
+      {
+        "title": "法学院学术系列讲座之二百六十三期海报",
+        "url": "https://law.nju.edu.cn/info/1088/29011.htm"
+      },
+      {
+        "title": "直播预告丨“诚计划”第233期：水涛教授主讲“文明互鉴——近年来南京大学的外国考古实践 ”",
+        "url": "https://mp.weixin.qq.com/s/PXNMTMcp1mtKiTvgegFIYA"
+      },
+      {
+        "title": "南雍汇智 元启新程 丨南京大学EMBA2027苏州新年论坛温暖举行",
+        "url": "https://mp.weixin.qq.com/s/Z7vfXiTpRitZkGo6r54BKA"
+      },
+      {
+        "title": "物化学科组织2026年度南京大学物理化学优秀研究生论坛暨“奋进行动”物化学科师生党支部联合主题活动",
+        "url": "https://mp.weixin.qq.com/s/mxdrN7EVzIcLSb_Gaoaqsw"
+      },
+      {
+        "title": "讲座预告 l 古旧地图数字化与草原丝绸之路贸易网络的构建——《西北队商路要图》解译",
+        "url": "https://history.nju.edu.cn/04/a0/c28501a853152/page.htm"
+      },
+      {
+        "title": "中共中央统战部召开党外人士形势和政策报告会",
+        "url": "https://mp.weixin.qq.com/s/2nwOB472UruV3jcYWCQZlw"
+      }
+    ],
+    "added": []
+  },
+  {
+    "group": 23,
+    "split": "test",
+    "kind": "control",
+    "query": "2026-12-22 软件新技术讲坛 讲座",
+    "keywords": [
+      "软件新技术讲坛"
+    ],
+    "category": "讲座",
+    "gold": [
+      {
+        "title": "2026年12月22日“软件新技术讲坛”学术报告 - 柳松 副教授",
+        "url": "https://cs.nju.edu.cn/02/17/c1706a852503/page.htm"
+      }
+    ],
+    "baseline": [
+      {
+        "title": "2026年12月22日“软件新技术讲坛”学术报告 - 柳松 副教授",
+        "url": "https://cs.nju.edu.cn/02/17/c1706a852503/page.htm"
+      }
+    ],
+    "added": []
+  },
+  {
+    "group": 24,
+    "split": "test",
+    "kind": "negative",
+    "query": "火星移民报名",
+    "keywords": [
+      "火星移民报名"
+    ],
+    "category": "",
+    "gold": [],
+    "baseline": [],
+    "added": []
+  },
+  {
+    "group": 25,
+    "split": "test",
+    "kind": "negative",
+    "query": "校内冰上冰球联赛 文体",
+    "keywords": [
+      "校内冰上冰球联赛"
+    ],
+    "category": "文体",
+    "gold": [],
+    "baseline": [],
+    "added": []
+  },
+  {
+    "group": 26,
+    "split": "test",
+    "kind": "negative",
+    "query": "2026-12-26 仙林 17:00 讲座",
+    "keywords": [],
+    "category": "讲座",
+    "gold": [],
+    "baseline": [
+      {
+        "title": "活动预告 | 第14届南京大学诚耀青年学者论坛人工智能学院分论坛",
+        "url": "https://mp.weixin.qq.com/s/tw5kWisGXA4C9yYjjb10VA"
+      },
+      {
+        "title": "直播预告丨“诚计划”第233期：水涛教授主讲“文明互鉴——近年来南京大学的外国考古实践 ”",
+        "url": "https://mp.weixin.qq.com/s/PXNMTMcp1mtKiTvgegFIYA"
+      },
+      {
+        "title": "南雍汇智 元启新程 丨南京大学EMBA2027苏州新年论坛温暖举行",
+        "url": "https://mp.weixin.qq.com/s/Z7vfXiTpRitZkGo6r54BKA"
+      },
+      {
+        "title": "物化学科组织2026年度南京大学物理化学优秀研究生论坛暨“奋进行动”物化学科师生党支部联合主题活动",
+        "url": "https://mp.weixin.qq.com/s/mxdrN7EVzIcLSb_Gaoaqsw"
+      },
+      {
+        "title": "讲座预告 l 古旧地图数字化与草原丝绸之路贸易网络的构建——《西北队商路要图》解译",
+        "url": "https://history.nju.edu.cn/04/a0/c28501a853152/page.htm"
+      },
+      {
+        "title": "中共中央统战部召开党外人士形势和政策报告会",
+        "url": "https://mp.weixin.qq.com/s/2nwOB472UruV3jcYWCQZlw"
+      },
+      {
+        "title": "小南帮推丨直播预告：“诚计划”第232期：​曹毅教授主讲《软材料的大力量——从力学设计到生命修复》",
+        "url": "https://mp.weixin.qq.com/s/TtXMNxy8D_3q6wmuV2u8DA"
+      },
+      {
+        "title": "学术沙龙预告丨走进剑桥，探索实验流体力学",
+        "url": "https://mp.weixin.qq.com/s/Qh6w1Et_e44kQFHrh1XnOw"
+      }
+    ],
+    "added": []
+  }
+]

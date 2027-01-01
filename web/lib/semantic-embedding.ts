@@ -24,7 +24,6 @@ async function getModel() {
       env.backends.onnx.wasm.numThreads = 1;
     }
     const extract = await pipeline("feature-extraction", SEMANTIC_MODEL, { device: "wasm", dtype: "q8", local_files_only: true });
-    extract.tokenizer.model_max_length = 192;
     return extract;
   }).catch(error => { modelPromise = null; throw error; });
   return modelPromise;

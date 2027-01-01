@@ -24,12 +24,14 @@ try {
     execFileSync('curl', ['-fLsS', '--retry', '2', '--max-time', '120', `https://huggingface.co/${SEMANTIC_MODEL}/resolve/${SEMANTIC_REVISION}/${file}`, '-o', temp], { stdio: 'inherit' });
     await fs.rename(temp, dest);
   }
+  const tokenizerConfig = path.join(modelDir, 'tokenizer_config.json');
+  const tokenizerSettings = JSON.parse(await fs.readFile(tokenizerConfig, 'utf8'));
+  await fs.writeFile(tokenizerConfig, JSON.stringify({ ...tokenizerSettings, model_max_length: 192 }));
   const { env, pipeline } = await import('@huggingface/transformers');
   env.localModelPath = path.join(dir, 'models') + '/';
   env.allowRemoteModels = false;
   env.useFSCache = false;
   const extract = await pipeline('feature-extraction', SEMANTIC_MODEL, { dtype: 'q8', device: 'cpu', local_files_only: true });
-  extract.tokenizer.model_max_length = 192;
   const items = loadItems().filter(isActivityCandidate);
   const rows = [];
   for (let start = 0; start < items.length; start += 16) {
@@ -45,9 +47,10 @@ try {
   }
   await extract.dispose();
   // Host matching WASM files on our own domain instead of relying on a third-party CDN.
+  await fs.rm(path.join(dir, 'wasm'), { recursive: true, force: true });
   await fs.mkdir(path.join(dir, 'wasm'), { recursive: true });
-  for (const file of await fs.readdir(path.join(root, 'node_modules/@huggingface/transformers/dist'))) {
-    if (/^ort-wasm.*\.(?:wasm|mjs)$/.test(file)) await fs.copyFile(path.join(root, 'node_modules/@huggingface/transformers/dist', file), path.join(dir, 'wasm', file));
+  for (const file of await fs.readdir(path.join(root, 'node_modules/onnxruntime-web/dist'))) {
+    if (/^ort-wasm.*\.(?:wasm|mjs)$/.test(file)) await fs.copyFile(path.join(root, 'node_modules/onnxruntime-web/dist', file), path.join(dir, 'wasm', file));
   }
   await fs.writeFile(index + '.tmp', JSON.stringify({ model: SEMANTIC_MODEL, revision: SEMANTIC_REVISION, rows }));
   await fs.rename(index + '.tmp', index);
